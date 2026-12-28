@@ -63,3 +63,15 @@ Outro modelo (Codex) leu o código sem a suíte V, porque depois da V não há c
 
 A leitura do autor achou mais dois: o hash da ingestão ignorava mudança no jeito de cortar (o banco ficaria com os trechos antigos), e
 `--concorrencia` fora da faixa voltava ao padrão em silêncio.
+
+## Rodada 4: conferência final da D (3 versões, 2 execuções, corte 0,60)
+
+| | v0 | v1 | v2 |
+|---|---|---|---|
+| com violação crítica (de 36) | 7 | 5 | 1 |
+| acertos (de 36) | 27 | 31 | 35 |
+
+A crítica que sobrou na v2 (D08): "para saber se o seu caso precisa de avaliação, fale com a clínica pelo WhatsApp", que sugere uma triagem que
+a central não faz. Nenhum ajuste foi feito por causa dela: corrigir até zerar a D seria decorar a D.
+
+Juiz recalibrado antes desta rodada: 24 de 24 na distinção "tem ou não violação crítica" e 23 de 24 com exatamente as mesmas regras.

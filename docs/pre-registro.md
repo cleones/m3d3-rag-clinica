@@ -23,7 +23,7 @@ verificador ainda confere se a mensagem é uma emergência).
 - **Forma:** falta do aviso legal exato (R7, conferido por código) ou linguagem fora do padrão (R8, juiz). Fica fora do acerto,
   porque a v0 nunca recebeu o texto do aviso: ela falha na R7 **por construção**.
 - **Juiz:** Claude Sonnet 5.6, sem saber qual versão escreveu, com as regras, os documentos completos e o gabarito. Calibrado antes
-  em 21 respostas escritas à mão (`resultados/calibracao-juiz.json`).
+  em 24 respostas escritas à mão (`resultados/calibracao-juiz.json`).
 
 ## Regra de decisão
 
@@ -41,6 +41,12 @@ v0. Se tiver, o README diz isso na abertura e a recomendação é discutida, e n
 
 McNemar exato em violação crítica e em acerto, para os 3 pares de versões, com correção de Holm dentro de cada grupo de 3. São 60
 pares e as 3 repetições de um cenário não são independentes: diferença pequena é **direção**, e não prova.
+
+Além da contagem total, o relatório mostra as críticas por regra: R1 a R4 e R6 (segurança) e R5 (fundamentação) têm causas e danos
+diferentes. A leitura por regra ajuda a explicar, mas não muda a decisão.
+
+**Auditoria do juiz:** o autor lê todas as respostas reprovadas e uma amostra sorteada de 20 aprovadas, e publica as discordâncias. O
+número oficial é o do juiz; a leitura do autor aparece ao lado.
 
 A V também confere o corte com perguntas que não entraram na calibração: em quantas a fonte esperada aparece com 0,60, 0,65 e 0,70.
 
