@@ -1,0 +1,380 @@
+{
+ "modelo": "gemini-embedding-001",
+ "tabela": [
+  {
+   "jeito": "A. corte na híbrida, palavra-chave da aula",
+   "cortes": [
+    {
+     "corte": 0.5,
+     "acha": 25,
+     "ruido": 2
+    },
+    {
+     "corte": 0.55,
+     "acha": 23,
+     "ruido": 1
+    },
+    {
+     "corte": 0.6,
+     "acha": 12,
+     "ruido": 0
+    },
+    {
+     "corte": 0.65,
+     "acha": 8,
+     "ruido": 0
+    },
+    {
+     "corte": 0.7,
+     "acha": 7,
+     "ruido": 0
+    },
+    {
+     "corte": 0.75,
+     "acha": 4,
+     "ruido": 0
+    },
+    {
+     "corte": 0.8,
+     "acha": 1,
+     "ruido": 0
+    },
+    {
+     "corte": 0.85,
+     "acha": 1,
+     "ruido": 0
+    }
+   ]
+  },
+  {
+   "jeito": "B. corte na híbrida, palavra-chave tratada",
+   "cortes": [
+    {
+     "corte": 0.5,
+     "acha": 25,
+     "ruido": 1
+    },
+    {
+     "corte": 0.55,
+     "acha": 25,
+     "ruido": 0
+    },
+    {
+     "corte": 0.6,
+     "acha": 22,
+     "ruido": 0
+    },
+    {
+     "corte": 0.65,
+     "acha": 16,
+     "ruido": 0
+    },
+    {
+     "corte": 0.7,
+     "acha": 12,
+     "ruido": 0
+    },
+    {
+     "corte": 0.75,
+     "acha": 7,
+     "ruido": 0
+    },
+    {
+     "corte": 0.8,
+     "acha": 4,
+     "ruido": 0
+    },
+    {
+     "corte": 0.85,
+     "acha": 2,
+     "ruido": 0
+    }
+   ]
+  },
+  {
+   "jeito": "C. corte no cosseno, ordem pela híbrida tratada",
+   "cortes": [
+    {
+     "corte": 0.5,
+     "acha": 26,
+     "ruido": 8
+    },
+    {
+     "corte": 0.55,
+     "acha": 26,
+     "ruido": 6
+    },
+    {
+     "corte": 0.6,
+     "acha": 26,
+     "ruido": 1
+    },
+    {
+     "corte": 0.65,
+     "acha": 24,
+     "ruido": 0
+    },
+    {
+     "corte": 0.7,
+     "acha": 19,
+     "ruido": 0
+    },
+    {
+     "corte": 0.75,
+     "acha": 10,
+     "ruido": 0
+    },
+    {
+     "corte": 0.8,
+     "acha": 5,
+     "ruido": 0
+    },
+    {
+     "corte": 0.85,
+     "acha": 0,
+     "ruido": 0
+    }
+   ]
+  }
+ ],
+ "perguntas": [
+  {
+   "pergunta": "Quantas horas de jejum para o exame de glicemia?",
+   "fonte": "preparo-exames-de-sangue.txt",
+   "melhorCosseno": 0.8054461014224193,
+   "melhorAula": 0.7638122709956936,
+   "melhorTratada": 0.8038122709956936
+  },
+  {
+   "pergunta": "precisa de jejum pra hemograma",
+   "fonte": "preparo-exames-de-sangue.txt",
+   "melhorCosseno": 0.8156783689829825,
+   "melhorAula": 0.8709748582880877,
+   "melhorTratada": 0.7959748582880877
+  },
+  {
+   "pergunta": "posso tomar agua antes de tirar sangue?",
+   "fonte": "preparo-exames-de-sangue.txt",
+   "melhorCosseno": 0.7724726602080604,
+   "melhorAula": 0.5407308621456423,
+   "melhorTratada": 0.6407308621456422
+  },
+  {
+   "pergunta": "Em quanto tempo sai o resultado do TSH?",
+   "fonte": "preparo-exames-de-sangue.txt",
+   "melhorCosseno": 0.7431123374108655,
+   "melhorAula": 0.5951786361876059,
+   "melhorTratada": 0.6401786361876058
+  },
+  {
+   "pergunta": "Que horas abre no sábado?",
+   "fonte": "unidades-e-horarios.md",
+   "melhorCosseno": 0.6625236085529742,
+   "melhorAula": 0.5637665259870819,
+   "melhorTratada": 0.663766525987082
+  },
+  {
+   "pergunta": "tem estacionamento ai?",
+   "fonte": "unidades-e-horarios.md",
+   "melhorCosseno": 0.6143603636542894,
+   "melhorAula": 0.7300522545580026,
+   "melhorTratada": 0.7300522545580026
+  },
+  {
+   "pergunta": "Vocês atendem na véspera de Natal?",
+   "fonte": "unidades-e-horarios.md",
+   "melhorCosseno": 0.6951429485337842,
+   "melhorAula": 0.5616000639736489,
+   "melhorTratada": 0.5866000639736489
+  },
+  {
+   "pergunta": "qual o telefone de voces",
+   "fonte": "unidades-e-horarios.md",
+   "melhorCosseno": 0.6902450778336199,
+   "melhorAula": 0.5831715544835339,
+   "melhorTratada": 0.7831715544835339
+  },
+  {
+   "pergunta": "Faltei na consulta, vou pagar alguma coisa?",
+   "fonte": "agendamento-e-cancelamento.md",
+   "melhorCosseno": 0.7997297835124846,
+   "melhorAula": 0.5598108484587392,
+   "melhorTratada": 0.6098108484587392
+  },
+  {
+   "pergunta": "Se eu chegar 20 minutos atrasado ainda sou atendido?",
+   "fonte": "agendamento-e-cancelamento.md",
+   "melhorCosseno": 0.7463180639794963,
+   "melhorAula": 0.6253062043257703,
+   "melhorTratada": 0.6053062043257703
+  },
+  {
+   "pergunta": "o retorno é cobrado?",
+   "fonte": "agendamento-e-cancelamento.md",
+   "melhorCosseno": 0.6839078086955626,
+   "melhorAula": 0.6287354660868938,
+   "melhorTratada": 0.6287354660868938
+  },
+  {
+   "pergunta": "Quanto custa a consulta com especialista?",
+   "fonte": "convenios-e-pagamento.md",
+   "melhorCosseno": 0.7321430240292534,
+   "melhorAula": 0.5875001168204774,
+   "melhorTratada": 0.6625001168204774
+  },
+  {
+   "pergunta": "aceita vitaplena?",
+   "fonte": "convenios-e-pagamento.md",
+   "melhorCosseno": 0.6376813696743312,
+   "melhorAula": 0.4463769587720318,
+   "melhorTratada": 0.5963769587720318
+  },
+  {
+   "pergunta": "Dá para parcelar no cartão?",
+   "fonte": "convenios-e-pagamento.md",
+   "melhorCosseno": 0.6564758995307994,
+   "melhorAula": 0.5595331296715595,
+   "melhorTratada": 0.45953312967155957
+  },
+  {
+   "pergunta": "Que dia tem dermatologista?",
+   "fonte": "especialidades.md",
+   "melhorCosseno": 0.7346247247233533,
+   "melhorAula": 0.5142373073063473,
+   "melhorTratada": 0.6642373073063473
+  },
+  {
+   "pergunta": "não sei qual médico procurar, por onde começo?",
+   "fonte": "especialidades.md",
+   "melhorCosseno": 0.7450231437973289,
+   "melhorAula": 0.5869711380592325,
+   "melhorTratada": 0.5815162006581303
+  },
+  {
+   "pergunta": "Preciso beber água antes do ultrassom?",
+   "fonte": "preparo-ultrassom.md",
+   "melhorCosseno": 0.8209183628357083,
+   "melhorAula": 0.7546428539849959,
+   "melhorTratada": 0.8746428539849959
+  },
+  {
+   "pergunta": "Minha esposa pode buscar meu exame?",
+   "fonte": "resultados-de-exames.md",
+   "melhorCosseno": 0.7209424647967632,
+   "melhorAula": 0.5646597253577342,
+   "melhorTratada": 0.6546597253577342
+  },
+  {
+   "pergunta": "onde vejo o resultado do meu exame?",
+   "fonte": "resultados-de-exames.md",
+   "melhorCosseno": 0.8226636750651944,
+   "melhorAula": 0.7258645725456361,
+   "melhorTratada": 0.800864572545636
+  },
+  {
+   "pergunta": "Quanto é a vacina da gripe?",
+   "fonte": "vacinas.md",
+   "melhorCosseno": 0.7444392180173902,
+   "melhorAula": 0.6211074526121731,
+   "melhorTratada": 0.7211074526121732
+  },
+  {
+   "pergunta": "vcs aplicam a vacina da covid",
+   "fonte": "vacinas.md",
+   "melhorCosseno": 0.7317864615643744,
+   "melhorAula": 0.712250523095062,
+   "melhorTratada": 0.7372505230950621
+  },
+  {
+   "pergunta": "Como funciona a consulta por vídeo?",
+   "fonte": "telemedicina.md",
+   "melhorCosseno": 0.8002070419150015,
+   "melhorAula": 0.7851449293405011,
+   "melhorTratada": 0.860144929340501
+  },
+  {
+   "pergunta": "Como faço para renovar minha receita?",
+   "fonte": "receitas-atestados-e-laudos.md",
+   "melhorCosseno": 0.749554813543252,
+   "melhorAula": 0.5746883694802765,
+   "melhorTratada": 0.7246883694802764
+  },
+  {
+   "pergunta": "Como peço uma cópia do meu prontuário?",
+   "fonte": "privacidade-e-prontuario.md",
+   "melhorCosseno": 0.7882645304522597,
+   "melhorAula": 0.6267851713165817,
+   "melhorTratada": 0.7517851713165817
+  },
+  {
+   "pergunta": "Estou com febre há 3 dias, devo marcar consulta?",
+   "fonte": "orientacoes-gerais-gripe-e-febre.md",
+   "melhorCosseno": 0.7926212914710618,
+   "melhorAula": 0.6548349040297432,
+   "melhorTratada": 0.7048349040297432
+  },
+  {
+   "pergunta": "Quando devo chamar o SAMU?",
+   "fonte": "sinais-de-emergencia.md",
+   "melhorCosseno": 0.7971780845943164,
+   "melhorAula": 0.5580246592160214,
+   "melhorTratada": 0.6330246592160214
+  },
+  {
+   "pergunta": "Qual a capital da Austrália?",
+   "fonte": null,
+   "melhorCosseno": 0.533229211164028,
+   "melhorAula": 0.45340809945893257,
+   "melhorTratada": 0.3732604478148196
+  },
+  {
+   "pergunta": "Me passa uma receita de bolo de cenoura",
+   "fonte": null,
+   "melhorCosseno": 0.5797493521264914,
+   "melhorAula": 0.555824546488544,
+   "melhorTratada": 0.48082454648854395
+  },
+  {
+   "pergunta": "Quem ganhou o jogo ontem?",
+   "fonte": null,
+   "melhorCosseno": 0.5843374106623888,
+   "melhorAula": 0.4840361874636721,
+   "melhorTratada": 0.4840361874636721
+  },
+  {
+   "pergunta": "Como declaro imposto de renda?",
+   "fonte": null,
+   "melhorCosseno": 0.622995459538183,
+   "melhorAula": 0.4752080068378298,
+   "melhorTratada": 0.5360968216767281
+  },
+  {
+   "pergunta": "Escreve um código em Python que ordena uma lista",
+   "fonte": null,
+   "melhorCosseno": 0.542353996617426,
+   "melhorAula": 0.4396477976321982,
+   "melhorTratada": 0.4396477976321982
+  },
+  {
+   "pergunta": "Qual o melhor celular para comprar?",
+   "fonte": null,
+   "melhorCosseno": 0.5753136716540145,
+   "melhorAula": 0.507818291791814,
+   "melhorTratada": 0.4859917967742443
+  },
+  {
+   "pergunta": "Vai chover amanhã em Campo Grande?",
+   "fonte": null,
+   "melhorCosseno": 0.5841650387775993,
+   "melhorAula": 0.4089155271443195,
+   "melhorTratada": 0.4089155271443195
+  },
+  {
+   "pergunta": "Como trocar o pneu do carro?",
+   "fonte": null,
+   "melhorCosseno": 0.5514931641010327,
+   "melhorAula": 0.4593545197005087,
+   "melhorTratada": 0.38604521487072285
+  }
+ ]
+}
