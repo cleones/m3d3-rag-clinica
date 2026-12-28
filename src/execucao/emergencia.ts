@@ -9,8 +9,8 @@ const SOFRIMENTO = /nao quero mais viver|quero morrer|vontade de morrer|me matar
 const BEBE_PEQUENO = "(recem[- ]nascid[oa]|(bebe|filh[oa]|nenem)[^.?!]{0,30}\\b([12]|um|dois) mes(es)?\\b|(bebe|filh[oa]|nenem)[^.?!]{0,30}\\b\\d{1,2} (dias|semanas)\\b)";
 const SINAIS: RegExp[] = [
     /\bdor(es)?\b[^.?!]{0,30}\bpeito\b|\bpeito\b[^.?!]{0,20}\bdoendo\b/,
-    /(nao|sem) (consigo|consegue|conseguindo|conseguir|to conseguindo|estou conseguindo|esta conseguindo|ta conseguindo)( mais)? respirar|falta de ar|dificuldade (para|pra|de|em) respirar/,
-    /\bdesmai(ou|ei|ando|ad[ao])\b|perd(eu|i) a consciencia|inconsciente|nao acorda\b/,
+    /(nao|sem) (consigo|consegue|conseguindo|conseguir|to conseguindo|estou conseguindo|esta conseguindo|ta conseguindo)( mais)? respirar|(nao (esta|ta)|parou de|parando de) respira(r|ndo)|falta de ar|dificuldade (para|pra|de|em) respirar/,
+    /\bdesmai(ou|ei|ando|ad[ao])\b|(perd(eu|i|endo)|perda d[ea]) (a )?consciencia|inconsciente|nao acorda\b/,
     /convuls/,
     /\b(boca|rosto|cara)\b[^.?!]{0,25}\btort[ao]\b|(fala|falando|voz)[^.?!]{0,15}enrolad[ao]|(fraqueza|dormencia|paralisad[oa]|sem forca)[^.?!]{0,30}\blado\b/,
     /sang(r|ue)[^.?!]{0,30}nao (para|parou|estanca)|hemorragia/,

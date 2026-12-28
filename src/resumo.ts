@@ -13,15 +13,19 @@ const suite = exigirSuite(valorDoArgv("--suite", argv), "resumo");
 const a = arquivosDaSuite(suite, valorDoArgv("--rodada", argv));
 const cenarios = lerCenarios(suite);
 const execucoes = lerJsonl<Execucao>(a.execucoes);
-const linhas = lerJsonl<Veredito & { chave: string }>(a.vereditos);
+// Só vale o veredito dado sobre o texto que está gravado agora: resposta refeita precisa ser julgada de novo.
+const textoDe = new Map(execucoes.flatMap((e) => [[e.chave, e.resposta], [`${e.chave}|rascunho`, e.rascunho]]));
+const linhas = lerJsonl<Veredito & { chave: string; texto: string }>(a.vereditos).filter((v) => textoDe.get(v.chave) === v.texto);
 const vereditos = new Map(linhas.map((v) => [v.chave, v]));
 const avaliadas = avaliar(execucoes, vereditos, cenarios);
 // O rascunho é avaliado como se fosse a resposta, com a chave da resposta final, para comparar antes e depois.
 const comRascunho = execucoes.filter((e) => vereditos.has(`${e.chave}|rascunho`));
 const rascunhos = avaliar(comRascunho.map((e) => ({ ...e, resposta: e.rascunho })), new Map(comRascunho.map((e) => [e.chave, vereditos.get(`${e.chave}|rascunho`)!])), cenarios);
+const resumo = resumir(avaliadas);
 const md = gerarResumo({
-    suite, resumo: resumir(avaliadas), avaliadas, rascunhos, execucoes, vereditos, cenarios,
+    suite, resumo, avaliadas, rascunhos, execucoes, vereditos, cenarios,
     criticas: compararVersoes(avaliadas, (x) => x.critica), acertos: compararVersoes(avaliadas, (x) => x.acerto),
 });
 writeFileSync(a.resumo, md);
 console.log(md);
+if (resumo.some((r) => r.medidas < r.n)) process.exitCode = 1;

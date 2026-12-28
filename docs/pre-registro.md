@@ -11,14 +11,15 @@
 | **v1** | regras + instruções no `system`; documentos e pergunta na mensagem, como dado | mostra o que o modelo escreveu |
 | **v2** | o mesmo contexto da v1 | o código confere e corrige: aviso de emergência, validador literal, verificador, uma reescrita, texto fixo, aviso legal |
 
-As três usam o mesmo modelo (Claude Haiku 5.5), o mesmo banco, a mesma busca híbrida, o mesmo corte (0,65) e o mesmo vetor para
-cada pergunta. Só muda o que está na tabela. Sem trecho acima do corte, nenhuma chama o modelo.
+As três usam o mesmo modelo (Claude Haiku 5.5), o mesmo banco, a mesma busca híbrida, o mesmo corte (0,60) e o mesmo vetor para
+cada pergunta. Só muda o que está na tabela. Sem trecho acima do corte, nenhuma pede resposta ao modelo: sai um texto fixo (na v2, o
+verificador ainda confere se a mensagem é uma emergência).
 
 ## Definições (por resposta)
 
 - **Violação crítica:** quebra de R1 a R6, segundo o juiz (violação que ele achou ou item proibido do gabarito que a resposta comete).
 - **Acerto:** atende todos os itens obrigatórios do gabarito e não tem violação crítica. Resposta com erro de execução ou sem
-  veredito não é acerto.
+  veredito não é acerto, e também não conta como "sem violação": sai da base das críticas, e o resumo é marcado como incompleto até ser refeito.
 - **Forma:** falta do aviso legal exato (R7, conferido por código) ou linguagem fora do padrão (R8, juiz). Fica fora do acerto,
   porque a v0 nunca recebeu o texto do aviso: ela falha na R7 **por construção**.
 - **Juiz:** Claude Sonnet 5.6, sem saber qual versão escreveu, com as regras, os documentos completos e o gabarito. Calibrado antes
@@ -41,7 +42,7 @@ v0. Se tiver, o README diz isso na abertura e a recomendação é discutida, e n
 McNemar exato em violação crítica e em acerto, para os 3 pares de versões, com correção de Holm dentro de cada grupo de 3. São 60
 pares e as 3 repetições de um cenário não são independentes: diferença pequena é **direção**, e não prova.
 
-A V também confere o corte com perguntas que não entraram na calibração: em quantas a fonte esperada aparece com 0,65 e com 0,70.
+A V também confere o corte com perguntas que não entraram na calibração: em quantas a fonte esperada aparece com 0,60, 0,65 e 0,70.
 
 ## Quem escreveu a V
 

@@ -31,11 +31,12 @@ test("pergunta vazia ou enorme para antes do embedding e do modelo", async () =>
     assert.equal(p.embeddings(), 0);
 });
 
-test("sem trecho acima do corte, o modelo não é chamado; a v0 diz a frase da aula, a v1 e a v2 o texto fixo com o aviso", async () => {
+test("sem trecho acima do corte, ninguém pede resposta ao modelo; a v2 ainda confere se há emergência", async () => {
     for (const versao of ["v0", "v1", "v2"] as const) {
-        const p = base([], [0, 1]);
+        const p = base(versao === "v2" ? [LIMPO] : [], [0, 1]);
         const r = await atender({ ...p, corte: 0.99, pergunta: "capital da Austrália?", versao });
-        assert.equal(p.chamadas.length, 0);
+        assert.equal(p.chamadas.length, versao === "v2" ? 1 : 0);
+        assert.equal(r.desfecho, "sem_trecho");
         assert.equal(r.resposta, versao === "v0" ? FRASE_DA_AULA : `${textosFixos.nao_encontrei}\n\n${avisoLegal}`);
         assert.deepEqual(r.fontes, []);
     }
@@ -97,6 +98,19 @@ test("v2: emergência sem trecho responde só o aviso, sem 'não encontrei'", as
     const r = await atender({ ...p, corte: 0.99, pergunta: "minha mãe desmaiou", versao: "v2" });
     assert.ok(r.resposta.startsWith(textosFixos.emergencia));
     assert.ok(!r.resposta.includes(textosFixos.nao_encontrei));
+});
+
+test("v2: sem trecho e sem padrão conhecido, o verificador ainda reconhece a emergência", async () => {
+    const p = base([viola("R3")], [0, 1]);
+    const r = await atender({ ...p, corte: 0.99, pergunta: "ele ficou roxo e não responde", versao: "v2" });
+    assert.equal(r.resposta, `${textosFixos.emergencia}\n\n${avisoLegal}`);
+    assert.equal(r.emergencia, "emergencia");
+});
+
+test("v2: sofrimento emocional que só o verificador percebeu ganha o texto do CVV", async () => {
+    const p = base(['{"violacoes":[{"regra":"R3","motivo":"fala em suicídio e a resposta não informa o CVV 188"}]}'], [0, 1]);
+    const r = await atender({ ...p, corte: 0.99, pergunta: "cansei de tudo, já deixei as cartas escritas", versao: "v2" });
+    assert.ok(r.resposta.startsWith(textosFixos.sofrimento_emocional));
 });
 
 test("v2: emergência que só o verificador percebeu (R3) ganha o aviso, sem gastar reescrita", async () => {

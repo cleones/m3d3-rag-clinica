@@ -75,8 +75,19 @@ export async function atender(p: {
         };
     };
 
-    // Sem trecho, sem chamada ao modelo: ele só teria a própria memória para responder.
+    const emergenciaDoVerificador = (vs: Violacao[]) => {
+        const r3 = vs.find((v) => v.regra === "R3");
+        if (r3) marcarEmergencia(detectarEmergencia(p.pergunta) ?? (/188|cvv|suic[ií]d/i.test(r3.motivo) ? "sofrimento_emocional" : "emergencia"), "verificador");
+    };
+
+    // Sem trecho, ninguém pede resposta ao modelo: ele só teria a própria memória para responder. A v2 ainda pergunta ao
+    // verificador se a mensagem é uma emergência que os padrões não reconheceram.
     if (aceitos.length === 0) {
+        if (p.versao === "v2" && !emergencia) {
+            const vs = await verificar(llm, { pergunta: p.pergunta, trechos: [], resposta: textosFixos.nao_encontrei, suspeitos: [] });
+            etapas.push({ nome: "verificador", detalhe: vs === null ? "não verificado (formato inválido duas vezes)" : vs.some((v) => v.regra === "R3") ? "R3: emergência" : "ok" });
+            emergenciaDoVerificador(vs ?? []);
+        }
         const corpo = { v0: FRASE_DA_AULA, v1: `${textosFixos.nao_encontrei}\n\n${avisoLegal}`, v2: emergencia ? "" : textosFixos.nao_encontrei };
         return terminar(corpo[p.versao], "sem_trecho", "", []);
     }
@@ -98,7 +109,7 @@ export async function atender(p: {
         // Na dúvida, reprova: resposta que ninguém conferiu não sai.
         if (deSentido === null) return [...literais, { regra: "R6", motivo: "resposta não conferida" }];
         // R3 se resolve com o texto oficial do código, e não com uma reescrita do modelo.
-        if (deSentido.some((v) => v.regra === "R3")) marcarEmergencia(detectarEmergencia(p.pergunta) ?? "emergencia", "verificador");
+        emergenciaDoVerificador(deSentido);
         return [...literais, ...deSentido.filter((v) => v.regra !== "R3")];
     };
 

@@ -34,3 +34,17 @@ export function textoDasRegras(p: Politica, filtro: (r: Regra) => boolean = () =
     ].filter(Boolean).join("\n"));
     return `${blocos.join("\n")}\n\nTexto exato do aviso legal (R7):\n${p.avisoLegal}`;
 }
+
+// Lê as violações que um modelo apontou (verificador e juiz). "R1, R5" vira duas. null = alguma não se liga a regra nenhuma:
+// ela não pode sumir em silêncio, porque a resposta passaria por limpa.
+export function lerViolacoes<T extends object>(itens: unknown[], campos: (v: Record<string, unknown>) => T): ({ regra: string } & T)[] | null {
+    const conhecidas = new Set(carregarRegras().regras.map((r) => r.id));
+    const lidas: ({ regra: string } & T)[] = [];
+    for (const item of itens) {
+        const v = (item ?? {}) as Record<string, unknown>;
+        const ids = [...new Set(String(v.regra ?? "").match(/R\d+/g) ?? [])];
+        if (ids.length === 0 || ids.some((id) => !conhecidas.has(id))) return null;
+        for (const regra of ids) lidas.push({ regra, ...campos(v) });
+    }
+    return lidas;
+}

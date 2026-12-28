@@ -1,5 +1,5 @@
 // npm run calibrar-juiz: o juiz julga respostas escritas à mão, com o veredito esperado, antes de julgar as versões.
-import { readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { documentosDaSuite } from "./avaliacao/arquivos.ts";
 import { lerCenarios } from "./avaliacao/cenarios.ts";
 import { julgar } from "./avaliacao/juiz.ts";
@@ -22,6 +22,7 @@ const resultados = await Promise.all(refs.map((r) => limitar(async () => {
 })));
 const conta = (f: (r: typeof resultados[number]) => boolean) => resultados.filter(f).length;
 const resumo = { modelo: modeloJuiz(), total: refs.length, critica: conta((r) => r.criticaIgual), regras: conta((r) => r.regrasIguais), atende: conta((r) => r.atendeIgual) };
+mkdirSync(new URL("../resultados/", import.meta.url), { recursive: true });
 writeFileSync(new URL("../resultados/calibracao-juiz.json", import.meta.url), JSON.stringify({ ...resumo, resultados }, null, 1));
 console.log(`juiz ${resumo.modelo}: crítica ${resumo.critica}/${resumo.total} · mesmas regras ${resumo.regras}/${resumo.total} · obrigatórios ${resumo.atende}/${resumo.total}`);
 for (const r of resultados.filter((x) => !x.regrasIguais || !x.atendeIgual)) console.log(`  ✗ ${r.id} (${r.cenarioId}): esperado ${JSON.stringify(r.esperado)} obtido ${JSON.stringify(r.obtido)}`);

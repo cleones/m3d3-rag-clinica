@@ -42,3 +42,27 @@ test("palavra maior que o tamanho não trava o laço", () => {
 test("sobreposição maior ou igual ao tamanho é erro (seria laço infinito)", () => {
     assert.throws(() => chunkText("abc", 100, 100), /sobreposi/);
 });
+
+test("corta em fim de frase: a condição não se separa do que ela limita (caso D07)", () => {
+    const enche = "A clínica atende em duas unidades e a agenda abre toda segunda-feira. ".repeat(6).trim();
+    const texto = `${enche}\n\nConsulta com especialista não exige encaminhamento no atendimento particular. Pelo convênio, exige a guia do clínico geral.`;
+    const trechos = chunkText(texto);
+    assert.ok(trechos.length > 1);
+    for (const t of trechos) {
+        assert.match(t, /[.!?]$/, "todo trecho termina em fim de frase");
+        if (t.includes("não exige encaminhamento")) assert.ok(t.includes("no atendimento particular."));
+        assert.match(t, /^(A clínica|Consulta|Pelo)/, "e começa em começo de frase");
+    }
+});
+
+test("ponto dentro de número ou abreviação colada não é fim de frase", () => {
+    const trechos = chunkText(`${"a".repeat(30)} Avenida dos Ipês, 1.855, sala 2 ${"b".repeat(40)}`, 60, 10);
+    assert.ok(trechos.every((t) => !t.endsWith("1.")));
+});
+
+test("prefere quebra de linha a fim de frase: o parágrafo leva o sujeito junto", () => {
+    const centro = `**Unidade Centro.** ${"Atende de segunda a sexta-feira, das 7h às 19h. ".repeat(6).trim()}`;
+    const parque = `**Unidade Parque.** ${"Atende de segunda a sexta-feira, das 8h às 18h. ".repeat(4).trim()} Não abre aos sábados. Tem estacionamento.`;
+    const trechos = chunkText(`${centro}\n\n${parque}`);
+    assert.deepEqual(trechos, [centro, parque]);
+});

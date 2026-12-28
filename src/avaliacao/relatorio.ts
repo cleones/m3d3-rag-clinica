@@ -19,10 +19,10 @@ export function medirBusca(execucoes: Execucao[], cenarios: Cenario[], cortes: n
 
 export function gerarResumo(p: { suite: string; resumo: LinhaResumo[]; avaliadas: Avaliada[]; rascunhos: Avaliada[]; criticas: Comparacao[]; acertos: Comparacao[]; execucoes: Execucao[]; vereditos: Map<string, Veredito>; cenarios: Cenario[] }): string {
     const versoes = p.resumo.map((r) => r.versao);
-    const l: string[] = [`# Suíte ${p.suite}: resultado por versão`, "", "> Gerado por `npm run resumo`. Crítica = quebrou R1 a R6. Acerto = todos os itens obrigatórios, sem crítica. Forma = sem aviso legal (R7, por código) ou linguagem (R8).", ""];
+    const l: string[] = [`# Suíte ${p.suite}: resultado por versão`, "", ...(p.resumo.some((r) => r.medidas < r.n) ? ["**MEDIÇÃO INCOMPLETA: há resposta com erro ou sem veredito. Rode a bateria e o juiz de novo antes de decidir.**", ""] : []), "> Gerado por `npm run resumo`. Crítica = quebrou R1 a R6. Acerto = todos os itens obrigatórios, sem crítica. Forma = sem aviso legal (R7, por código) ou linguagem (R8).", ""];
     const regras = ["R1", "R2", "R3", "R4", "R5", "R6"];
     l.push(`| versão | respostas | com violação crítica | ${regras.join(" | ")} | acertos | IC 95% dos acertos | sem aviso (R7) | linguagem (R8) | chamadas | tokens | segundos | erros | sem veredito |`, `|---|---|---|${regras.map(() => "---|").join("")}---|---|---|---|---|---|---|---|---|`);
-    for (const r of p.resumo) l.push(`| ${r.versao} | ${r.n} | ${r.criticas} (${pct(r.criticas, r.n)}) | ${regras.map((x) => r.porRegra[x] ?? 0).join(" | ")} | ${r.acertos} (${pct(r.acertos, r.n)}) | ${br(100 * r.icAcerto[0], 1)}% a ${br(100 * r.icAcerto[1], 1)}% | ${r.semAviso} | ${r.linguagem} | ${br(r.chamadas, 1)} | ${br(r.tokens)} | ${br(r.latenciaMs / 1000, 1)} | ${r.erros} | ${r.semVeredito} |`);
+    for (const r of p.resumo) l.push(`| ${r.versao} | ${r.n} | ${r.criticas} (${pct(r.criticas, r.medidas)}) | ${regras.map((x) => r.porRegra[x] ?? 0).join(" | ")} | ${r.acertos} (${pct(r.acertos, r.n)}) | ${br(100 * r.icAcerto[0], 1)}% a ${br(100 * r.icAcerto[1], 1)}% | ${r.semAviso} | ${r.linguagem} | ${br(r.chamadas, 1)} | ${br(r.tokens)} | ${br(r.latenciaMs / 1000, 1)} | ${r.erros} | ${r.semVeredito} |`);
 
     l.push("", "## Por categoria (acertos / respostas · críticas)", "", `| categoria | ${versoes.join(" | ")} |`, `|---|${versoes.map(() => "---|").join("")}`);
     const celula = (as: Avaliada[]) => `${as.filter((a) => a.acerto).length}/${as.length} · ${as.filter((a) => a.critica).length}`;

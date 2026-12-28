@@ -59,9 +59,10 @@ export async function ingerirPastas(p: {
     for (const { source, caminho } of arquivos) {
         try {
             const texto = readFileSync(caminho, "utf8").replace(/^\uFEFF/, "");
-            const hash = createHash("sha256").update(texto).digest("hex");
             const antigo = hashAntigo.get(source);
             const trechos = chunkText(texto);
+            // O hash é dos trechos, e não do arquivo: mudar o jeito de cortar também conta como mudança.
+            const hash = createHash("sha256").update(JSON.stringify(trechos)).digest("hex");
             if (trechos.length === 0) {
                 r.vazios.push(source);
                 if (antigo !== undefined && !p.reindexar) banco.removerFonte(source);

@@ -7,7 +7,7 @@ import { carregarRegras, textoDasRegras } from "./regras.ts";
 //              conseguem fechar o bloco e abrir um falso bloco de regras.
 export type TrechoDoContexto = { source: string; chunk: string };
 
-const escapar = (t: string) => t.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+export const escapar = (t: string) => t.replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 export function blocoDeDados(pergunta: string, trechos: TrechoDoContexto[]): string {
     const docs = trechos.map((t, i) => `<trecho n="${i + 1}" fonte="${escapar(t.source).replace(/"/g, "'")}">\n${escapar(t.chunk)}\n</trecho>`).join("\n");

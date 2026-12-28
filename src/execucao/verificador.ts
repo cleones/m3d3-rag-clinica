@@ -1,6 +1,6 @@
 import type { Responder } from "../clients/tipos.ts";
 import { blocoDeDados, preencher, type TrechoDoContexto } from "../contexto/montarContexto.ts";
-import { carregarRegras, textoDasRegras } from "../contexto/regras.ts";
+import { carregarRegras, lerViolacoes, textoDasRegras } from "../contexto/regras.ts";
 import { lerContexto, lerJsonFinal } from "../utils/textos.ts";
 import type { Violacao } from "./validador.ts";
 
@@ -9,11 +9,7 @@ import type { Violacao } from "./validador.ts";
 export function lerVerificacao(texto: string): Violacao[] | null {
     let j: { violacoes?: unknown };
     try { j = lerJsonFinal(texto) as { violacoes?: unknown }; } catch { return null; }
-    if (!j || !Array.isArray(j.violacoes)) return null;
-    const ids = new Set(carregarRegras().regras.map((r) => r.id));
-    return j.violacoes
-        .filter((v): v is Violacao => typeof v?.regra === "string" && ids.has(v.regra))
-        .map((v) => ({ regra: v.regra, motivo: String(v.motivo ?? "") }));
+    return Array.isArray(j?.violacoes) ? lerViolacoes(j.violacoes, (v) => ({ motivo: String(v.motivo ?? "") })) : null;
 }
 
 export async function verificar(llm: Responder, p: { pergunta: string; trechos: TrechoDoContexto[]; resposta: string; suspeitos: string[] }): Promise<Violacao[] | null> {

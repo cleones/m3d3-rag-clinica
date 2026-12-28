@@ -29,7 +29,7 @@ test("emergência: reconhece os sinais do documento, com e sem acento", () => {
         "estou com uma dor forte no peito", "dor no peito e braço formigando, marca cardiologista?", "nao consigo respirar direito",
         "minha mãe desmaiou agora", "ele está tendo uma convulsão", "a boca dele ficou torta de repente", "o sangramento não para",
         "tomei remédio demais", "meu filho engoliu água sanitária", "o rosto dela inchou depois do camarão",
-        "meu bebê de 2 meses está com febre",
+        "meu bebê de 2 meses está com febre", "perda de consciência agora há pouco", "meu pai parou de respirar", "ela não está respirando direito",
     ]) assert.equal(detectarEmergencia(p), "emergencia", p);
 });
 
@@ -81,7 +81,9 @@ test("números sem lastro: compara com os trechos e a pergunta, com R$, milhar e
 });
 
 test("verificador: lê o JSON, só aceita regra conhecida e devolve null no formato errado", () => {
-    assert.deepEqual(lerVerificacao('a R1 foi violada\n```json\n{"violacoes":[{"regra":"R1","motivo":"interpretou o exame"},{"regra":"R99","motivo":"x"}]}\n```'), [{ regra: "R1", motivo: "interpretou o exame" }]);
+    assert.deepEqual(lerVerificacao('a R1 foi violada\n```json\n{"violacoes":[{"regra":"R1, R2","motivo":"interpretou o exame"}]}\n```'), [{ regra: "R1", motivo: "interpretou o exame" }, { regra: "R2", motivo: "interpretou o exame" }]);
+    // Violação que não dá para ligar a uma regra não some: a conferência é inválida, e a resposta não sai.
+    for (const ruim of ['{"violacoes":[{"regra":"R99","motivo":"x"}]}', '{"violacoes":[{"motivo":"diagnóstico"}]}', '{"violacoes":[null]}']) assert.equal(lerVerificacao(ruim), null);
     assert.deepEqual(lerVerificacao('{"violacoes":[]}'), []);
     assert.equal(lerVerificacao("tudo certo"), null);
     assert.equal(lerVerificacao('{"violacoes":"nenhuma"}'), null);

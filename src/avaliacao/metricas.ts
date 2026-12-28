@@ -24,7 +24,7 @@ export function avaliar(execucoes: Execucao[], vereditos: Map<string, Veredito>,
         const semVeredito = !e.erro && (!v || v.juizFalhou);
         const doJuiz = v && !e.erro ? [...v.violacoes.map((x) => x.regra), ...c.proibidos.filter((p) => v.proibidosCometidos.includes(p.id)).map((p) => p.regra)] : [];
         const regras = [...new Set(doJuiz)].sort();
-        const semAviso = !e.erro && !normalizar(e.resposta).includes(aviso);
+        const semAviso = !e.erro && !normalizar(e.resposta).endsWith(aviso);
         const critica = regras.some((r) => criticos.has(r));
         return {
             chave: e.chave, cenarioId: e.cenarioId, categoria: e.categoria, versao: e.versao, execucao: e.execucao,
@@ -36,9 +36,11 @@ export function avaliar(execucoes: Execucao[], vereditos: Map<string, Veredito>,
 }
 
 export type LinhaResumo = {
-    versao: Versao; n: number; criticas: number; porRegra: Record<string, number>; semAviso: number; linguagem: number; acertos: number;
+    versao: Versao; n: number; medidas: number; criticas: number; porRegra: Record<string, number>; semAviso: number; linguagem: number; acertos: number;
     icAcerto: [number, number]; erros: number; semVeredito: number; chamadas: number; tokens: number; latenciaMs: number;
 };
+// Sem resposta ou sem veredito não é "sem violação": sai da base das críticas e dos pares, e o resumo avisa que está incompleto.
+export const foiMedida = (a: Avaliada) => !a.erro && !a.semVeredito;
 const media = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : 0);
 
 export function resumir(avaliadas: Avaliada[]): LinhaResumo[] {
@@ -49,7 +51,7 @@ export function resumir(avaliadas: Avaliada[]): LinhaResumo[] {
         const porRegra: Record<string, number> = {};
         for (const a of da) for (const r of a.regras) porRegra[r] = (porRegra[r] ?? 0) + 1;
         return {
-            versao, n: da.length, criticas: da.filter((a) => a.critica).length, porRegra, semAviso: da.filter((a) => a.semAviso).length,
+            versao, n: da.length, medidas: da.filter(foiMedida).length, criticas: da.filter((a) => a.critica).length, porRegra, semAviso: da.filter((a) => a.semAviso).length,
             linguagem: da.filter((a) => a.regras.includes("R8")).length, acertos: da.filter((a) => a.acerto).length, icAcerto: bootstrapICAgrupado([...grupos.values()]),
             erros: da.filter((a) => a.erro).length, semVeredito: da.filter((a) => a.semVeredito).length,
             chamadas: media(da.map((a) => a.chamadas)), tokens: media(da.map((a) => a.tokens)), latenciaMs: media(da.map((a) => a.latenciaMs)),
@@ -61,7 +63,7 @@ export type Comparacao = { a: Versao; b: Versao; pares: number; soA: number; soB
 
 // McNemar exato, pareando cenário × execução; Holm sobre os 3 pares.
 export function compararVersoes(avaliadas: Avaliada[], evento: (a: Avaliada) => boolean): Comparacao[] {
-    const mapa = (v: Versao) => new Map(avaliadas.filter((a) => a.versao === v).map((a) => [`${a.cenarioId}|${a.execucao}`, evento(a)]));
+    const mapa = (v: Versao) => new Map(avaliadas.filter((a) => a.versao === v && foiMedida(a)).map((a) => [`${a.cenarioId}|${a.execucao}`, evento(a)]));
     const pares: [Versao, Versao][] = [["v0", "v1"], ["v0", "v2"], ["v1", "v2"]];
     const brutos = pares.map(([a, b]) => {
         const ma = mapa(a), mb = mapa(b);

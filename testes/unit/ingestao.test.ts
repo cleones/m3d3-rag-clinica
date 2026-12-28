@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import assert from "node:assert/strict";
 import { mkdirSync, mkdtempSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -115,4 +116,16 @@ test("duas pastas entram juntas; o mesmo nome nas duas é erro", async () => {
     assert.deepEqual(fontes(a.banco), ["a.txt", "b.txt"]);
     writeFileSync(join(b.pasta, "a.txt"), "outro");
     await assert.rejects(ingerirPastas({ pastas: [a.pasta, b.pasta], banco: a.banco, embed, modelo: "m1" }), /mesmo nome/);
+});
+
+test("mudou o jeito de cortar, e não o arquivo: a fonte é indexada de novo", async () => {
+    const pasta = mkdtempSync(join(tmpdir(), "corte-"));
+    const texto = "Consulta com especialista não exige encaminhamento no atendimento particular.";
+    writeFileSync(join(pasta, "a.md"), texto);
+    const banco = new BancoVetorial(":memory:");
+    banco.definirModelo("m");
+    banco.replaceSource("a.md", [{ chunk: "Consulta com especialista não exige", embedding: [1] }], createHash("sha256").update(texto).digest("hex"));
+    const r = await ingerirPastas({ pastas: [pasta], banco, modelo: "m", embed: async () => [1] });
+    assert.deepEqual(r.atualizados, ["a.md"]);
+    assert.deepEqual(banco.trechos().map((t) => t.chunk), [texto]);
 });

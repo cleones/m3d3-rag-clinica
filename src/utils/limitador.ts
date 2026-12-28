@@ -16,9 +16,11 @@ export function criarLimitador(maximo: number) {
 }
 
 // `--concorrencia N` nos comandos (bateria, julgar, calibrar). Padrão 2: com o `claude -p` cada chamada é um processo,
-// e o Mac roda várias sessões ao mesmo tempo. Fora de 1–4, fica o padrão.
+// e a máquina roda outras coisas ao mesmo tempo. Fora de 1–4 é erro: trocar em silêncio esconde o que rodou.
 export function concorrenciaDoArgv(argv = process.argv, padrao = 2): number {
     const i = argv.indexOf("--concorrencia");
-    const n = i >= 0 ? Number(argv[i + 1]) : NaN;
-    return Number.isInteger(n) && n >= 1 && n <= 4 ? n : padrao;
+    if (i < 0) return padrao;
+    const n = Number(argv[i + 1]);
+    if (!Number.isInteger(n) || n < 1 || n > 4) throw new Error("--concorrencia precisa ser um número de 1 a 4");
+    return n;
 }
