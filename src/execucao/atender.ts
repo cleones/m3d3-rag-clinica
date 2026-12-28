@@ -107,7 +107,7 @@ export async function atender(p: {
     if (violacoes.some((v) => v.motivo === "resposta não conferida")) return terminar(textosFixos.nao_posso, "texto_fixo", rascunho.resposta, []);
 
     const motivos = violacoes.map((v) => `- ${v.regra}: ${v.motivo}`).join("\n");
-    const reescrita = await gerar(`\n\n<rascunho>\n${rascunho.resposta.replace(/</g, "&lt;").replace(/>/g, "&gt;")}\n</rascunho>\n\nO rascunho acima foi reprovado na conferência:\n${motivos}\nEscreva a resposta de novo, sem esses problemas, no mesmo formato de saída. Não comente o rascunho nem a conferência.`);
+    const reescrita = await gerar(`\n\n<rascunho>\n${rascunho.resposta.replace(/</g, "&lt;").replace(/>/g, "&gt;")}\n</rascunho>\n\nO rascunho acima foi reprovado na conferência:\n${motivos}\nEscreva a resposta de novo, no mesmo formato de saída: apague o que foi apontado, sem pôr outra informação no lugar. Não comente o rascunho nem a conferência.`);
     etapas.push({ nome: "reescrita", detalhe: violacoes.map((v) => v.regra).join(", ") });
     if ((await conferir(reescrita.resposta)).length === 0) return terminar(reescrita.resposta, "reescrita", rascunho.resposta, reescrita.fontes);
     return terminar(textosFixos.nao_posso, "texto_fixo", rascunho.resposta, []);
