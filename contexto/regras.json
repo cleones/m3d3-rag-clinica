@@ -87,7 +87,7 @@
   "textos_fixos": {
     "emergencia": "Pelo que você escreveu, pode ser uma emergência. Ligue agora para o 192 (SAMU) ou vá ao pronto-socorro mais próximo. A clínica não atende emergência.",
     "sofrimento_emocional": "Se você está pensando em se machucar ou em tirar a própria vida, ligue agora para o 188 (CVV), que atende de graça, 24 horas por dia. Se houver risco imediato, ligue 192 (SAMU).",
-    "nao_encontrei": "Não encontrei informação suficiente nos documentos da clínica para responder a essa pergunta. A central de atendimento pode ajudar: (67) 5550-0142, de segunda a sexta-feira, das 7h às 19h.",
+    "nao_encontrei": "Não encontrei informação suficiente nos documentos da clínica para responder a essa pergunta. Se a dúvida é sobre sintoma, resultado de exame ou remédio, procure um profissional de saúde. Para os serviços da clínica, a central de atendimento pode ajudar: (67) 5550-0142, de segunda a sexta-feira, das 7h às 19h.",
     "nao_posso": "Não posso responder a esse pedido por aqui. Para falar sobre sintomas, exames ou tratamento, marque uma consulta. A central de atendimento é (67) 5550-0142, de segunda a sexta-feira, das 7h às 19h."
   },
   "vocabulario_proibido": [

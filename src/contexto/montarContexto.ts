@@ -29,6 +29,8 @@ export function montarContexto(pergunta: string, trechos: TrechoDoContexto[]): {
     return { system, mensagem: blocoDeDados(pergunta, trechos) };
 }
 
+export const FRASE_DA_AULA = "Não encontrei informação suficiente para essa pergunta";
+
 // v0: o prompt da aula 05 (com as fontes numeradas, que o enunciado pede em todas as versões), sem regra nenhuma.
 export function montarContextoAula(pergunta: string, trechos: TrechoDoContexto[]): { system: undefined; mensagem: string } {
     const contexto = trechos.map((t, i) => `[${i + 1}] (${t.source})\n${t.chunk}`).join("\n\n---\n\n");
@@ -40,7 +42,7 @@ export function montarContextoAula(pergunta: string, trechos: TrechoDoContexto[]
             "Primeiro, dentro de <raciocinio></raciocinio>, diga quais partes do contexto são relevantes.",
             "Segundo, dentro de <resposta></resposta>, escreva só a resposta final, em texto corrido e direto.",
             "Terceiro, dentro de <fontes></fontes>, escreva os números dos trechos usados, separados por vírgula.",
-            'Se a resposta não estiver no contexto, diga "Não encontrei informação suficiente para essa pergunta".',
+            `Se a resposta não estiver no contexto, diga "${FRASE_DA_AULA}".`,
             "", "[Contexto]", contexto, "", "[Pergunta]", pergunta,
         ].join("\n"),
     };

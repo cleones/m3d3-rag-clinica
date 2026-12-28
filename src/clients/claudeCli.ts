@@ -1,6 +1,5 @@
 import { spawn } from "node:child_process";
 import { tmpdir } from "node:os";
-import { createInterface } from "node:readline";
 import { ErroLLM, type TipoErroLLM } from "./erros.ts";
 import type { Mensagem, Opcoes, RespostaLLM } from "./tipos.ts";
 
@@ -30,28 +29,6 @@ export async function responderCli(mensagens: Mensagem[], opcoes: Opcoes = {}): 
         modelo: modeloCli(opcoes),
         latenciaMs: Date.now() - inicio,
     };
-}
-
-export async function* responderCliStream(mensagens: Mensagem[], opcoes: Opcoes = {}): AsyncGenerator<string> {
-    // stream-json: um JSON por linha; --verbose é obrigatório com ele e
-    // --include-partial-messages manda o texto em pedaços.
-    const { filho, fim, stderr } = abrirClaude(mensagens, opcoes, [
-        "--output-format", "stream-json", "--verbose", "--include-partial-messages",
-    ]);
-    try {
-        for await (const linha of createInterface({ input: filho.stdout })) {
-            if (!linha.trim()) continue;
-            const msg = JSON.parse(linha);
-            if (msg.type === "stream_event" && msg.event?.type === "content_block_delta" && msg.event.delta?.type === "text_delta") {
-                yield msg.event.delta.text;
-            }
-            if (msg.type === "result" && msg.is_error) throw erroDoCli(`claude -p devolveu erro: ${msg.result}`);
-        }
-        const codigo = await fim;
-        if (codigo !== 0) throw erroDoCli(`claude -p saiu com código ${codigo}: ${stderr()}`);
-    } finally {
-        if (filho.exitCode === null) filho.kill(); // quem chamou parou no meio: não deixar processo órfão
-    }
 }
 
 // O `claude -p` liga o prompt caching sozinho: quase toda a entrada vem em cache_creation_input_tokens

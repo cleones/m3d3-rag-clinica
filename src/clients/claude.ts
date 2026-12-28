@@ -44,14 +44,3 @@ export async function responderClaude(mensagens: Mensagem[], opcoes: Opcoes = {}
         throw traduzirErroDoSdk(erro, "claude", Anthropic);
     }
 }
-
-export async function* responderClaudeStream(mensagens: Mensagem[], opcoes: Opcoes = {}): AsyncGenerator<string> {
-    try {
-        const stream = obterCliente().messages.stream(parametros(mensagens, opcoes));
-        for await (const evento of stream) {
-            if (evento.type === "content_block_delta" && evento.delta.type === "text_delta") yield evento.delta.text;
-        }
-    } catch (erro) {
-        throw traduzirErroDoSdk(erro, "claude", Anthropic);
-    }
-}

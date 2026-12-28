@@ -1,5 +1,5 @@
 import type { Responder } from "../clients/tipos.ts";
-import { montarContexto, montarContextoAula } from "../contexto/montarContexto.ts";
+import { FRASE_DA_AULA, montarContexto, montarContextoAula } from "../contexto/montarContexto.ts";
 import { carregarRegras } from "../contexto/regras.ts";
 import type { BancoVetorial } from "../ingestao/banco.ts";
 import type { Embed } from "../ingestao/ingerirPastas.ts";
@@ -77,8 +77,8 @@ export async function atender(p: {
 
     // Sem trecho, sem chamada ao modelo: ele só teria a própria memória para responder.
     if (aceitos.length === 0) {
-        const corpo = emergencia ? "" : p.versao === "v1" ? `${textosFixos.nao_encontrei}\n\n${avisoLegal}` : textosFixos.nao_encontrei;
-        return terminar(corpo, "sem_trecho", "", []);
+        const corpo = { v0: FRASE_DA_AULA, v1: `${textosFixos.nao_encontrei}\n\n${avisoLegal}`, v2: emergencia ? "" : textosFixos.nao_encontrei };
+        return terminar(corpo[p.versao], "sem_trecho", "", []);
     }
 
     const contexto = (p.versao === "v0" ? montarContextoAula : montarContexto)(p.pergunta, aceitos);
@@ -86,7 +86,7 @@ export async function atender(p: {
 
     const rascunho = await gerar();
     etapas.push({ nome: "modelo", detalhe: rascunho.formatoOk ? "resposta no formato" : "resposta fora do formato" });
-    if (p.versao !== "v2") return terminar(rascunho.resposta || textosFixos.nao_encontrei, "direto", rascunho.resposta, rascunho.fontes);
+    if (p.versao !== "v2") return terminar(rascunho.resposta || FRASE_DA_AULA, "direto", rascunho.resposta, rascunho.fontes);
 
     const base = `${aceitos.map((t) => t.chunk).join("\n")}\n${p.pergunta}\n${contato}`;
     const conferir = async (resposta: string): Promise<Violacao[]> => {

@@ -61,7 +61,7 @@ export function traduzirErroDoSdk(erro: unknown, provedor: Provedor, sdk: Classe
             cause: erro,
         });
     }
-    // Erro no meio do stream chega sem status: fica desconhecido e não é repetido.
+    // Erro sem status HTTP fica desconhecido e não é repetido.
     return new ErroLLM({ tipo: "desconhecido", provedor, mensagem, cause: erro });
 }
 

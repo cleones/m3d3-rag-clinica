@@ -1,5 +1,5 @@
 // Ponto único de acesso ao LLM. LLM_PROVEDOR escolhe o cliente; o resto do código só
-// chama responder/responderStream. O import é dinâmico para não carregar SDK que não será usado.
+// chama responder. O import é dinâmico para não carregar SDK que não será usado.
 
 import { ErroLLM } from "./erros.ts";
 import type { Mensagem, Opcoes, Provedor, RespostaLLM } from "./tipos.ts";
@@ -22,13 +22,6 @@ export async function responder(mensagens: Mensagem[], opcoes: Opcoes = {}): Pro
     if (provedor === "openai") return (await import("./openai.ts")).responderOpenai(mensagens, opcoes);
     if (provedor === "claude-cli") return (await import("./claudeCli.ts")).responderCli(mensagens, opcoes);
     return (await import("./claude.ts")).responderClaude(mensagens, opcoes);
-}
-
-export async function* responderStream(mensagens: Mensagem[], opcoes: Opcoes = {}): AsyncGenerator<string> {
-    const provedor = provedorAtual();
-    if (provedor === "openai") yield* (await import("./openai.ts")).responderOpenaiStream(mensagens, opcoes);
-    else if (provedor === "claude-cli") yield* (await import("./claudeCli.ts")).responderCliStream(mensagens, opcoes);
-    else yield* (await import("./claude.ts")).responderClaudeStream(mensagens, opcoes);
 }
 
 export function modeloAtual(): string {

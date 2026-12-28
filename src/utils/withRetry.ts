@@ -1,8 +1,7 @@
 import { setTimeout as esperar } from "node:timers/promises";
 import { ErroLLM } from "../clients/erros.ts";
 
-// Repete `fn` quando o erro é passageiro (rate limit, servidor, timeout, rede), qualquer que
-// seja o provedor. Não serve para stream depois do 1º pedaço: repetir duplicaria o texto.
+// Repete `fn` quando o erro é passageiro (rate limit, servidor, timeout, rede), qualquer que seja o provedor.
 export async function withRetry<T>(
     fn: () => Promise<T>,
     tentativas = 3,      // total, contando a primeira

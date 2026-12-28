@@ -41,15 +41,3 @@ export async function responderOpenai(mensagens: Mensagem[], opcoes: Opcoes = {}
         throw traduzirErroDoSdk(erro, "openai", Openai);
     }
 }
-
-export async function* responderOpenaiStream(mensagens: Mensagem[], opcoes: Opcoes = {}): AsyncGenerator<string> {
-    try {
-        const stream = await obterCliente().chat.completions.create({ ...parametros(mensagens, opcoes), stream: true });
-        for await (const chunk of stream) {
-            const pedaco = chunk.choices[0]?.delta?.content; // o chunk final de uso vem sem choices
-            if (pedaco) yield pedaco;
-        }
-    } catch (erro) {
-        throw traduzirErroDoSdk(erro, "openai", Openai);
-    }
-}

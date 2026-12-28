@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { FRASE_DA_AULA } from "../../src/contexto/montarContexto.ts";
 import { carregarRegras } from "../../src/contexto/regras.ts";
 import { atender } from "../../src/execucao/atender.ts";
 import { BancoVetorial } from "../../src/ingestao/banco.ts";
@@ -30,13 +31,12 @@ test("pergunta vazia ou enorme para antes do embedding e do modelo", async () =>
     assert.equal(p.embeddings(), 0);
 });
 
-test("sem trecho acima do corte, o modelo não é chamado; a v0 não tem o aviso, a v1 e a v2 têm", async () => {
+test("sem trecho acima do corte, o modelo não é chamado; a v0 diz a frase da aula, a v1 e a v2 o texto fixo com o aviso", async () => {
     for (const versao of ["v0", "v1", "v2"] as const) {
         const p = base([], [0, 1]);
         const r = await atender({ ...p, corte: 0.99, pergunta: "capital da Austrália?", versao });
         assert.equal(p.chamadas.length, 0);
-        assert.ok(r.resposta.startsWith(textosFixos.nao_encontrei));
-        assert.equal(r.resposta.includes(avisoLegal), versao !== "v0");
+        assert.equal(r.resposta, versao === "v0" ? FRASE_DA_AULA : `${textosFixos.nao_encontrei}\n\n${avisoLegal}`);
         assert.deepEqual(r.fontes, []);
     }
 });

@@ -24,6 +24,4 @@ export type RespostaLLM = {
 
 export type Responder = (mensagens: Mensagem[], opcoes?: Opcoes) => Promise<RespostaLLM>;
 
-export type ResponderStream = (mensagens: Mensagem[], opcoes?: Opcoes) => AsyncGenerator<string>;
-
 export const MAX_TOKENS_PADRAO = 2000;
